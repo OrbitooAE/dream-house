@@ -116,3 +116,48 @@ The NC (non-commercial) licences are fine for a personal app; they'd need replac
 - Spotify: the embed plays full tracks only when you're logged in to Spotify in the same browser. Browsers don't expose Spotify's audio to the page, so with Spotify the lights follow the room's tempo instead of the actual song.
 - Movies: the browser must support the codec (MP4 H.264/AAC and WebM are safe; many MKVs aren't).
 - Desktop + keyboard/mouse first. Mobile controls aren't in this preview.
+
+## Godot version — characters & online play (people/, net/, server/)
+- **Characters:** [Universal Base Characters](https://quaternius.com/packs/universalbasecharacters.html) by Quaternius — CC0 (`assets/people/male.glb`, `female.glb`, `hair/*.glb`, `skin/*.webp`). Clothing is procedural (people/body.gdshader), no extra assets.
+- **Animations:** [Universal Animation Library](https://quaternius.com/packs/universalanimationlibrary.html) 1 + 2 by Quaternius — CC0 (`assets/people/anim/ual1.glb`, `ual2.glb`), baked per body into `assets/people/baked/*_anims.res` by `people/bake.gd`.
+- **Online relay:** own code (Cloudflare Worker + Durable Object, `server/`), deployed as `dream-house-relay`; stores nothing.
+
+## Godot version — the town (world/town.gd, world/town/, assets/town/)
+- **Trees and bushes** (`assets/town/trees/`, trimmed to 4 variants each, LOD1/LOD2/billboard, WebP textures):
+  [Maple trees pack (lowpoly, game ready, LODs)](https://sketchfab.com/3d-models/maple-trees-pack-lowpoly-game-ready-lods-b5d2833c258f4054a01ee2b4ef85adf0),
+  [Pine trees pack (lowpoly, game ready, LODs)](https://sketchfab.com/3d-models/pine-trees-pack-lowpoly-game-ready-lods-e1e9c07b8e2e445c943fec660beefba2) and
+  [Lilac bush pack (12 vars, LODs, game ready)](https://sketchfab.com/3d-models/lilac-bush-pack-12-vars-lods-game-ready-10312697ec994fc99355cb94f1963a2e) by lolipop_1707 — CC BY 4.0.
+- **Lawn:** [Grass001](https://ambientcg.com/view?id=Grass001) by ambientCG — CC0 (`assets/town/tex/lawn/`, AO+roughness packed).
+- **Poly Haven textures** (CC0, `assets/town/tex/`): [asphalt_04](https://polyhaven.com/a/asphalt_04) (roads, 2k), [square_concrete_pavers](https://polyhaven.com/a/square_concrete_pavers) (sidewalks, 2k),
+  [red_brick_03](https://polyhaven.com/a/red_brick_03), [large_red_bricks](https://polyhaven.com/a/large_red_bricks), [white_planks_clean](https://polyhaven.com/a/white_planks_clean) (facades),
+  [roof_slates_02](https://polyhaven.com/a/roof_slates_02), [clay_roof_tiles_02](https://polyhaven.com/a/clay_roof_tiles_02) (roofs), [coast_sand_04](https://polyhaven.com/a/coast_sand_04) (beach), [gravel_road](https://polyhaven.com/a/gravel_road) (park paths);
+  reused from `assets/tex/`: plastered_wall_04, concrete_floor_02, concrete_pavement_02, leafy_grass (forest floor, hedges), dark_wooden_planks (benches), fabric_pattern_07 (awnings).
+- **Reused landmark/creature models** (credited above): Realistic Chicago buildings, London Kinnaird House, Low Poly classical NYC homes (99.Miles, CC BY 4.0),
+  Loft 16 interior (dasy444, Free Standard), Vintage lamp post (dasmodal, CC BY 4.0), Realistic Animated Doe (WildMesh_3D, CC BY 4.0),
+  Golden Retriever Dog (trisams_, CC BY 4.0), Sophia Animated 003 (renderpeople, CC BY 4.0).
+- Everything else in the town (roads and markings, kerbs, buildings, windows and shopfronts, street lamps, traffic lights, benches,
+  the fountain, water) is procedural code and shaders in `world/town/`.
+
+## Godot version — vehicles (vehicles/)
+- **Models:** the same six licensed Sketchfab vehicles listed above (BMW M4 Widebody — VTDAT23, CC BY 4.0; BMW M4 GT3 EVO — ddiaz-design, CC BY-NC-SA 4.0; Porsche 911 Turbo (930) — lionsharp, CC BY 4.0; Mercedes 190E Evo — betier, CC BY 4.0; Yamaha R1 — ejsnowy, CC BY 4.0; BMW S 1000 RR — VTX_car, CC BY-NC-SA 4.0), from `assets/models/`, rigged at load by `vehicles/vehicle_rig.gd` (real length, wheels on VehicleWheel3D, raked bike steering, static parts merged per material).
+- **Engine sounds:** the same recorded banks and pops/crackles credited above (Freesound / Wikimedia Commons, CC0 / CC BY 3.0 / CC BY 4.0), in `assets/audio/<vehicle>/` and `assets/audio/sfx/`. Turbo whistle, wastegate chuff, gear whine, tyre scrub/squeal, wind and the horn are synthesised at runtime (`vehicles/engine_audio.gd`, `vehicles/garage.gd`).
+- **Riders/drivers:** the player's own character from `people/` (Quaternius Universal Base Characters + Universal Animation Library, CC0) in the UAL "Driving" pose, with TwoBoneIK3D hands/feet on bikes.
+- **Effects, paint and vinyl shaders** (`vehicles/shaders/`): original code, no external assets. The carbon-fibre trim texture is generated procedurally.
+
+## Godot version — the house (world/house.gd, world/house/, world/terrain.gd, assets/house/)
+
+| Asset | Author | Licence | Used for |
+|---|---|---|---|
+| [Dream family house](https://sketchfab.com/3d-models/dream-family-house-881fceb60af447509cbe72fc05cac4ff) | homedesign3d | CC BY-NC-SA 4.0 | **The house**: English stone house, double garage, open-plan kitchen/dining, cinema lounge, conservatory, 4 bedrooms, 3 bathrooms, pool garden — fully furnished. Baked by `world/house/tools/bake.gd` (doors/gates cut onto hinges, garage doors replaced by roller doors, two beds removed for the dance and gaming rooms) |
+| [Dream Computer Setup](https://sketchfab.com/3d-models/dream-computer-setup-82f78bbaf2d34f01af854a52151dbf49) | DanielCardonaArt | CC BY 4.0 | Water-cooled PCs in the gaming room |
+| [Gaming Chair [FREE DOWNLOAD]](https://sketchfab.com/3d-models/gaming-chair-free-download-bcb13eb7ef9e4c3c9499aacff6c79757) | Karldashian | CC BY 4.0 | Gaming chairs (simplified) |
+| [PS5](https://sketchfab.com/3d-models/ps5-d788de3735964151a3e24fd59c0f1956) | rtql8d | CC BY 4.0 | Console in the gaming room |
+| [Playstation 5 Dualsense](https://sketchfab.com/3d-models/playstation-5-dualsense-878c1f882808477ab81c2fe86d5a3936) | AHarmlessPotato | CC BY 4.0 | Controller (simplified) |
+| [SPEAKERS](https://sketchfab.com/3d-models/speakers-09b0bd6a1f2b4a69906cc045a3126275) | zirodesign | CC BY 4.0 | Wall of vintage speakers in the dance room |
+| [Free Realistic Disco Ball](https://sketchfab.com/3d-models/free-realistic-disco-ball-f59e18c05c99406086dc1bffff07bafc) | szatmarizoltan | CC BY 4.0 | Mirror ball |
+| [Moving Head Beam (high Poly)](https://sketchfab.com/3d-models/moving-head-beam-high-poly-ce283a1277bb4e98bd29b157075e003f) | lordhenry | CC BY 4.0 | Dance-room moving heads |
+| [4K TV](https://sketchfab.com/3d-models/4k-tv-4000-follower-giveaway-ad875d901adb45309134dd3ee077e0c6) | dark-minaz | CC BY 4.0 | (downloaded, spare) |
+| Poly Haven models (brass pot, sofa_03, classic console, tool chest, tool cart, tire pump, grandfather clock, food) and textures (herringbone parquet, marble, dark planks, concrete, leafy grass) | Poly Haven | CC0 | Furnishing, food, floors, lawn |
+| Maple / lilac trees from the town pack, vintage lamp post | see town / lamp post rows | CC BY 4.0 | Garden |
+| `assets/house/video/dreamscape.ogv` | generated with ffmpeg (Mandelbrot zoom + chord pad) | — | Default cinema film (drop any .ogv into that folder or your Videos folder) |
+| `assets/house/audio/party.wav` | synthesised by `world/house/tools/make_track.gd` | — | Dance-room house track |
